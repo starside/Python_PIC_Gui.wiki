@@ -12,4 +12,10 @@ On Ubuntu and Debian based distributions, apt-get should be able to install ffmp
 
 To install wxPython, see https://wiki.wxpython.org/How%20to%20install%20wxPython
 
+# OS X
+Newer version of OS X require a special version of wxPython.  We provide a binary installer.  However, if you already have a working version of wxPython, you do not need our special version.
+
+# Stand-Alone Packages
+
+
 
