@@ -17,5 +17,7 @@ Newer version of OS X require a special version of wxPython.  We provide a binar
 
 # Stand-Alone Packages
 
+For OS X, and certain versions of Linux we provide stand-alone packages that require no installation.  Currently we provide one for OS X El Capitan.
+
 
 
