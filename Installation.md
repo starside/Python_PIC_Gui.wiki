@@ -22,6 +22,9 @@ On OS X, you need to use the python version that comes with the system, or a pro
     sudo easy_install numpy
     sudo easy_install matplotlib
 
+ffmpeg is required if you want to save movies, but is not required for basic functionality.  To install, download and follow their instructions
+
+    https://ffmpeg.org/download.html
 
 
 
