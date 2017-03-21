@@ -17,11 +17,12 @@ On OS X, use our installer: https://github.com/starside/wxPythonMac
 # OS X
 Newer version of OS X require a special version of wxPython.  We provide a binary installer (On OS X, use our installer: https://github.com/starside/wxPythonMac).  However, if you already have a working version of wxPython, you do not need our special version.
 
-On OS X, you need to use the python version that comes with the system, or a properly compiled Framework Python.  If you do not know what this is, just use python that came with your mac.  To install the required packages, install pip.  Pip is a python package manager, which can install numpy and matplotlib.
+On OS X, you need to use the python version that comes with the system, or a properly compiled Framework Python.  If you do not know what this is, just use python that came with your mac.  To install the required packages, easy install is the simplest way.  Type:
 
-To install pip, type
+    sudo easy_install numpy
+    sudo easy_install matplotlib
 
-    sudo easy_install pip
+
 
 
 
