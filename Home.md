@@ -1,1 +1,1 @@
-Welcome to the Python_PIC_Gui wiki!
+Welcome to the Python_PIC_Gui wiki!  This wiki has tutorials on how to use GUI, as well as installation instructions for all supported platforms.  In principle, it should work on Linux, Mac and Windows, however it has only been tested on Linux and Mac.
