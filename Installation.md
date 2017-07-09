@@ -49,6 +49,10 @@ Now we have to install some packages.  This was not in the previous section beca
 
     pip install -r requirements.txt
 
+The last step before the program runs, you need to compile the Fortran to a python library:
+
+    make python
+
 Now everything should be good to go!  To run a simple electrostatic example, type:
 
     cp Examples/input.plasma input1
