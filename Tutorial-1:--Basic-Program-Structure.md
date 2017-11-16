@@ -26,7 +26,25 @@ The structure for any program should follow the following patter:
     if __name__ == "__main__":
         PlasmaContext.runMain(main)
 
-The simulation code should contain the main simulation loop.  The line `pc = PlasmaContext(in1, *args)` initializes the GUI.  The first parameter of PlasmaContext is a container that stores simulation parameters.  In this case, I have created an instance of  the class Empty which has minimal variables.  In practice the container object has parameters read from a Fortran input file.  The second parameter should be left as `*args`, which are the parameters passed to main.
+The simulation code should contain the main simulation loop.  The line `pc = PlasmaContext(in1, *args)` initializes the GUI, be creating an object that communicated with the GUI.  The first parameter of PlasmaContext is a container that stores simulation parameters.  In this case, I have created an instance of  the class Empty which has minimal variables.  In practice the container object has parameters read from a Fortran input file.  The second parameter should be left as `*args`, which are the parameters passed to main.
 
 The last line, `PlasmaContext.runMain(main)` starts the simulation process.  runMain takes a function (in this case main) and starts it in  a background process.  This is necessary structure to keep everything cross-platform.
+
+The next two lines after PlasmaContext (in main) are 
+
+    pc.showGraphs(True)  # enable graphics.  Setting to false will disable graphics
+    pc.clearGraphList() # remove all default graph options
+
+The first line enables graphics.  The second line clears the default menu options from the right click menu.  
+
+The right-click menu must be populated manually.  This is done with the initialize_menus function
+
+    def initialize_menus(pc):
+        pc.addGraph("NOPLOT", "No Plot")
+
+Inside main(), `intialize_menus` is called after PlasmaContext using `initialize_menus(pc)`.  Currently initialize_menus is only one line, however it will become larger in most programs.  Currently, is calls one method `pc.addGraph("NOPLOT", "No Plot")`.  The method addGraph adds a new graph that can be displayed to the menu.  It takes two parameters, a name and a description:
+
+    addGraph(name, description)
+
+Parameter name is the name of the plot, and is used to reference the plot.  It is meant for the computer, and does not need to be human readable, but it helps for code clarity.  The description parameter should be human readable, and is what appears in the menu. 
 
