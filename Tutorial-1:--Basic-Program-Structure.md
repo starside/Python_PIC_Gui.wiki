@@ -78,7 +78,7 @@ The tutorial simulation loop is extremely minimal:
 Most of this code is generic and can be copy-pasted into an arbitrary simulation.  The method `runOnce()` runs one timestep.  `setTime` sets the simulation time as displayed by the GUI.  `fastForward()` allows fast-forwarding.  The most important line is `getEvents()`.  Get events waits for commands from the GUI.  It will pause the for loop until commanded to proceed by the user doing something like clicking "Run Continuously", "Step" or "Run Chunk".  This is what allows the simulation to take interactive control.
 
 The full program looks like:
-
+```python
     # -----------------------------------------------------------------------
     # 1D Electrostatic OpenMP PIC code
     # written by Viktor K. Decyk and Joshua Kelly, UCLA
@@ -138,3 +138,4 @@ The full program looks like:
 
     if __name__ == "__main__":
     PlasmaContext.runMain(main)
+```
