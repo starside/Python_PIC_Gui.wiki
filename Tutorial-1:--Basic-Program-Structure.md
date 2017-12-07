@@ -13,7 +13,7 @@ the interface to the GUI is in a file called ProceduralInterface.py, which is in
     sys.path.append('./gui')
     from ProceduralInterface import *
 
-The structure for any program should follow the following patter:
+The structure for any program should follow the following pattern:
 
     class Empty:
         def __init__(self):
