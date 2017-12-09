@@ -44,11 +44,11 @@ The right-click menu must be populated manually.  This is done with the initiali
     def initialize_menus(pc):
         pc.addGraph("NOPLOT", "No Plot")
 
-Inside main(), `intialize_menus` is called after PlasmaContext using `initialize_menus(pc)`.  Currently initialize_menus is only one line, however it will become larger in most programs.  Currently, is calls one method `pc.addGraph("NOPLOT", "No Plot")`.  The method addGraph adds a new graph that can be displayed to the menu.  It takes two parameters, a name and a description:
+Inside main(), `intialize_menus` is called after PlasmaContext using `initialize_menus(pc)`.  Currently initialize_menus is only one line: `pc.addGraph("NOPLOT", "No Plot")`.  The method addGraph adds a new graph that can be displayed to the menu.  It takes two parameters, a name and a description:
 
     addGraph(name, description)
 
-Parameter name is the name of the plot, and is used to reference the plot.  It is meant for the computer, and does not need to be human readable, but it helps for code clarity.  The description parameter should be human readable, and is what appears in the menu. 
+Parameter name is the name of the plot as known to the computer, and does not need to be human readable.  Using a sensible name however should help for code clarity.  The description parameter should be human readable, and is what appears in the menu. 
 
 At this stage, the code will not do anything, so lets display a frame.  A frame is a window that contains one or more plots (currently 4 plots is the maximum).  The user can create a new frame by clicking the "New Frame" button, or you can open one in code with the command:
 
