@@ -8,12 +8,12 @@ This tutorial will cover the basic structure of a program that utilizes the pyth
 
 The GUI code runs in two processes, the simulation process and the GUI process, which communicate via a pipe.  If that makes no sense to you, it is not essential to understand.  However it does impose a certain minimal structure on the programs that use the python GUI.
 
-the interface to the GUI is in a file called ProceduralInterface.py, which is included using:
+The interface to the GUI is in a file called ProceduralInterface.py, which is included using:
 
     sys.path.append('./gui')
     from ProceduralInterface import *
 
-The structure for any program should follow the following pattern:
+Any program should have the following pattern:
 
     class Empty:
         def __init__(self):
