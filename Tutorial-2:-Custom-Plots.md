@@ -32,3 +32,9 @@ This tutorial discusses how to create custom plots.  Code for the existing plots
             xax = numpy.linspace(0,0.1,100000)
             yax = numpy.array([fweier(x) for x in xax])
             axes.plot(xax, yax)
+
+The class DrawWeistrauss has everything need to draw a custom plot.  The constructor can take any parameters, depending on what data the plot needs.  The other method drawPlot always takes three arguments: self, fig, and axes.  Self is the reference to the instance, and is standard python.  The other two, fig and axes, are automatically passed references to the matplotlib figure and axes.  This example draw the Weirstrauss function (https://en.wikipedia.org/wiki/Weierstrass_function).  Everything in drawPlot is related to calculating the function, except the line
+
+    axes.plot(xax, yax)
+
+which calls matplotlib's plot function, and passes an array of xdata (xax) and y data(yax).
