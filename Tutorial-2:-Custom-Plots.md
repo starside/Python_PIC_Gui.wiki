@@ -38,3 +38,63 @@ The class DrawWeistrauss has everything need to draw a custom plot.  The constru
     axes.plot(xax, yax)
 
 which calls matplotlib's plot function, and passes an array of xdata (xax) and y data(yax).
+
+Inside the main loop, the plot is drawn in two lines:
+
+    dv1 = DrawWeierstrass(ntime + 1, 0.8, 9)
+    pc.showUserDefined("weierstrass", dv1, early=1)
+
+The first line creates an instance of DrawWeierstrass, and passes the three parameters.  The most interesting parameter is the first one, ntime + 1, which is the current simulation time.  The second line sends the plot to the gui, with the name "weierstrass".  Third optional parameter, early=1, tells the gui that the plot updates every time step.
+
+
+
+    """
+    Define function that initializes menus
+    """
+    def initialize_menus(pc):
+        pc.addGraph("NOPLOT", "No Plot")
+        pc.addGraph("weierstrass", "Weierstrass function")
+
+
+    def main(*args):
+        # Create simulation container
+        in1 = Empty()
+        # init GUI
+        pc = PlasmaContext(in1, *args)  # Create GUI
+        pc.showGraphs(True)  # enable graphics.  Setting to false will disable graphics
+        pc.clearGraphList()  # remove all default graph options
+        """
+        Initialize default windows
+        """
+        initialize_menus(pc)
+        pc.newDynamicVariable("NTP")
+        pc.newDynamicVariable("JOSH")
+        pc.newFrame("Layout2v", ["NOPLOT","weierstrass"])
+        # sends data the GUI may want to know about the simulation
+        pc.updateSimInfo({"tend": in1.tend})    #End time of the simulation
+        #
+        # * * * start main iteration loop * * *
+        nstart = 0
+        nloop = 100
+        for ntime in xrange(nstart, nloop):
+            print "ntime = ", ntime
+            curtime = ntime * in1.dt
+            if ntime == nstart:
+                pc.runOnce()
+            pc.setTime(curtime, in1.dt)
+            if hasattr(in1, 'ntp'):
+                print in1.ntp
+            if hasattr(in1, 'josh'):
+                print in1.josh
+            pc.getEvents()  #Waits here for GUI
+            pc.fastForward()
+
+            # Draw plots
+            dv1 = DrawWeierstrass(ntime + 1, 0.8, 9)
+            pc.showUserDefined("weierstrass", dv1, early=1)
+
+        #Keep GUI responsive
+        pc.wait(in1)
+
+    if __name__ == "__main__":
+        PlasmaContext.runMain(main)
